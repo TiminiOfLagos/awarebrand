@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awarri | Find your genius</title>
+<meta name="description" content="Awarri is enabling AI for Africa to digitize native intelligence: voice, language and vision AI built in Nigeria.">
+<script>(function(){var d=document.documentElement,t=localStorage.getItem('awarri-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t;d.classList.add('js')})()</script>
+<link rel="icon" href="assets/awarri-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark"></div>
+  <div class="loader-word"><small>Awari · to seek and find</small>Find your <em>genius</em></div>
+  <div class="loader-count"><span id="count">0</span>%</div>
+  <div class="loader-curtain"></div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="africa" aria-label="Map of Africa drawn in data points, with voice signals travelling from Lagos"></canvas>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="kicker reveal-up">
+      <span class="kicker-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="kicker-txt">Voice AI <span class="serif">for Africa</span></span>
+      <span class="kicker-sep"></span>
+      <span class="mono">Est. 2019 · Lagos</span>
+    </div>
+    <h1 class="hero-title" aria-label="Find your genius">
+      <span class="line"><span class="word">Find</span> <span class="word">your</span></span>
+      <span class="line"><span class="word serif">genius.</span></span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-sub reveal-up"><b>Awarri is enabling AI for Africa to digitize native intelligence.</b> We build voice, language and vision AI trained on how Africans actually speak, see and live. It’s designed for local needs, built by African talent and ready to scale globally.</p>
+      <div class="hero-ctas reveal-up">
+        <a href="ai-products.html#studio" class="btn btn-red magnetic"><span>Explore Awarri Studio</span><i class="btn-arrow">→</i></a>
+        <a href="contact.html" class="btn btn-line magnetic"><span>Partner with us</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAPES: what we build x the languages we build for -->
+<div class="tapes" aria-hidden="true">
+  <div class="marquee tape-do">
+    <div class="marquee-track" data-dir="-1">
+      <span>Voice AI</span><i>✺</i><span class="o">Large language models</span><i>✺</i><span>Speech &amp; translation</span><i>✺</i><span class="o">Data labelling</span><i>✺</i><span>RLHF</span><i>✺</i><span class="o">Computer vision</span><i>✺</i><span>Robotics education</span><i>✺</i><span class="o">AI talent</span><i>✺</i>
+    </div>
+  </div>
+  <div class="marquee tape-speak">
+    <div class="marquee-track" data-dir="1">
+      <span>Yorùbá</span><i>✺</i><span class="s">Hausa</span><i>✺</i><span>Igbo</span><i>✺</i><span class="s">Pidgin</span><i>✺</i><span>English</span><i>✺</i><span class="s">Find your genius</span><i>✺</i>
+    </div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <p class="manifesto-text" id="manifestoText">Africa’s genius lives in its thousands of languages, and most of the world’s AI still can’t hear them. We’re changing that. Awarri builds AI that learns from how Africans actually <em>speak, see and live</em>, so native intelligence becomes something the whole world can build on.</p>
+  <div class="genius-row"><a href="about.html" class="name-link"><span class="mono">Why “Awarri”?</span> Awari is Yoruba for “to seek and find” <i>→</i></a></div>
+  <div class="manifesto-eye" aria-hidden="true"><div class="eye-ball"><div class="eye-iris"><div class="eye-pupil"></div></div></div></div>
+</section>
+
+<!-- PRODUCTS REEL -->
+<section class="products" id="products">
+  <div class="products-pin" id="productsPin">
+    <div class="products-head">
+      <div>
+        <h2 class="h-xl">Built here. <span class="serif">Ready</span> for everywhere.</h2>
+      </div>
+      <div class="reel-nav">
+        <span class="reel-count" id="reelCount"><b>01</b> / 04</span><span class="reel-name" id="reelName">Awarri Studio</span>
+        <button class="reel-btn" id="reelPrev" aria-label="Previous product" disabled>←</button>
+        <button class="reel-btn" id="reelNext" aria-label="Next product">→</button>
+      </div>
+    </div>
+    <div class="reel-line" aria-hidden="true"><i id="reelFill"></i></div>
+
+    <div class="products-track" id="productsTrack">
+      <article class="pcard pcard-studio" data-href="ai-products.html#studio">
+        <div class="pcard-copy">
+          <span class="tag tag-live">● Live</span>
+          <h3>Awarri <span class="serif">Studio</span></h3>
+          <p class="big">Your creativity just found its voice.</p>
+          <p>Voiceovers, voice cloning and translations in Nigerian languages. Make content that connects with more people, reaches new audiences and opens up more possibilities.</p>
+          <div class="chips"><span>Yorùbá</span><span>Hausa</span><span>Igbo</span><span>Pidgin</span></div>
+          <div class="row-btns">
+            <a href="https://studio.awarri.com/" class="btn btn-red magnetic"><span>Try it free</span><i class="btn-arrow">→</i></a>
+            <a href="ai-products.html#studio" class="btn btn-line magnetic"><span>Explore Awarri Studio</span></a>
+          </div>
+        </div>
+        <div class="pcard-visual" data-cursor="Open">
+          <div class="mock m-studio">
+            <div class="m-studio-sun"></div>
+            <div class="m-card">
+              <div class="m-row"><span class="m-lbl">SCRIPT</span><span class="m-pair">English <b>→ Yorùbá</b></span></div>
+              <div class="m-script"></div>
+              <span class="m-gen">✦ Generate voice</span>
+              <div class="m-out"></div>
+              <div class="m-player"><span class="m-play"></span><canvas class="m-wave"></canvas></div>
+            </div>
+            <div class="m-voice"><i></i>Voice 03 · Warm</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard pcard-assistant" data-href="ai-products.html#assistant">
+        <div class="pcard-copy">
+          <span class="tag">◐ Launching soon</span>
+          <h3>Nigeria’s first locally trained <span class="serif">multilingual</span> AI assistant</h3>
+          <p>A voice-first AI model built for Nigerians, made right here at home. It speaks Yoruba, Hausa, Igbo and Pidgin, and it’s designed around local context, culture and everyday life.</p>
+          <div class="row-btns">
+            <a href="contact.html?topic=beta" class="btn btn-ink magnetic"><span>Join the beta</span><i class="btn-arrow">→</i></a>
+            <a href="ai-products.html#assistant" class="btn btn-line magnetic"><span>Learn more</span></a>
+          </div>
+        </div>
+        <div class="pcard-visual" data-cursor="Open">
+          <div class="orb-bg"></div>
+          <div class="mock m-phone"><div class="m-screen">
+            <div class="m-head">Awarri Assistant<small>YORÙBÁ · HAUSA · IGBO · PIDGIN</small></div>
+            <div class="m-chat"></div>
+            <div class="m-orb-wrap"><div class="m-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+            <div class="m-hint">Ask me make I yarn you one story…</div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="pcard pcard-natlas" data-href="ai-products.html#natlas">
+        <div class="pcard-copy">
+          <span class="tag tag-dark">In partnership with the Nigerian Government</span>
+          <h3>Introducing <span class="serif">N-ATLAS</span></h3>
+          <p>Nigeria’s first open-source, multilingual and multimodal LLM, built with the Federal Ministry of Communications, Innovation &amp; Digital Economy. It’s built locally for Nigerians and designed to scale globally.</p>
+          <div class="row-btns">
+            <a href="https://huggingface.co/NCAIR1" class="btn btn-red magnetic"><span>Start building</span><i class="btn-arrow">→</i></a>
+            <a href="ai-products.html#natlas" class="btn btn-line-light magnetic"><span>Learn more</span></a>
+          </div>
+        </div>
+        <div class="pcard-visual" data-cursor="Open"><canvas class="tokens"></canvas></div>
+      </article>
+
+      <article class="pcard pcard-data" data-href="ai-products.html#data">
+        <div class="pcard-copy">
+          <span class="tag">Foundations for AI</span>
+          <h3>Data collection <span class="serif">platforms</span></h3>
+          <p>We launched Nigeria’s first large-scale, multimodal AI data infrastructure. <b>Langeasy</b> crowdsources local-language data, and <b>RootLens</b> powers visual data training and evaluation.</p>
+          <div class="row-btns">
+            <a href="ai-services.html" class="btn btn-ink magnetic"><span>Explore data services</span><i class="btn-arrow">→</i></a>
+            <a href="ai-products.html#data" class="btn btn-line magnetic"><span>Contribute to Langeasy</span></a>
+          </div>
+        </div>
+        <div class="pcard-visual" data-cursor="Open">
+          <div class="mock m-lang"><span class="m-lbl">LANGEASY · READ ALOUD</span><div class="m-sent">Ẹ káàárọ̀, báwo ni ilé?</div><div class="m-rec"><span class="m-rec-btn"></span><div style="flex:1;min-width:0"><canvas class="m-wave" style="height:36px;width:100%;display:block"></canvas><div class="m-time">Recording · 00:00</div></div></div></div>
+          <div class="mock m-lens"><span class="m-tag">ROOTLENS</span><img src="assets/site/lab-women.png" alt="">
+            <div class="m-box" style="left:0;top:26%;width:19%;height:54%"><span>person · 0.96</span></div>
+            <div class="m-box" style="left:29%;top:30%;width:40%;height:68%"><span>person · 0.98</span></div>
+            <div class="m-box" style="left:68%;top:38%;width:28%;height:30%"><span>monitor · 0.95</span></div>
+            <div class="m-scan"></div><div class="m-lens-bar"><span>Objects found: <b>0</b></span><span>Validating</span></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="allies" id="partners">
+  <div class="allies-head">
+    <h2 class="allies-title">In good <span class="serif">company</span></h2>
+    <p>National programmes, industry leaders and research labs have built with Awarri since 2019. Hover a partner to see what we made together.</p>
+  </div>
+  <div class="logo-wall">
+    <ul class="logo-track">
+      <li class="pmark pmark-wide"><span class="pmark-id"><img src="assets/partners/fmcide-mark.png" alt="" loading="eager"><b>Federal Ministry of Communications, Innovation &amp; Digital Economy</b></span><small><em>2024</em>N-ATLAS, Nigeria’s first multilingual LLM</small></li>
+      <li class="pmark"><span class="pmark-id"><img src="assets/partners/3mtt.webp" alt="" loading="eager"><b>3MTT Nigeria</b></span><small><em>2024</em>4,000+ fellows in data gathering and training</small></li>
+      <li class="pmark"><span class="pmark-id"><img src="assets/partners/sail-mark.png" alt="" loading="eager"><b>SAIL Innovation Lab</b></span><small><em>2023</em>Our first AI Research Lab, in Ikorodu</small></li>
+      <li class="pmark"><span class="pmark-id"><img src="assets/partners/unionbank-mark.png" alt="" loading="eager"><b>Union Bank</b></span><small><em>2020</em>Next Robotics Legend, for ages 11–16</small></li>
+      <li class="pmark"><span class="pmark-id"><img src="assets/partners/ovation-mark.svg" alt="" loading="eager"><b>Ovation Rights</b></span><small><em>Client</em>AI &amp; data services: faster training, higher accuracy</small></li>
+      <li class="pmark pmark-wide" aria-hidden="true"><span class="pmark-id"><img src="assets/partners/fmcide-mark.png" alt="" loading="eager"><b>Federal Ministry of Communications, Innovation &amp; Digital Economy</b></span><small><em>2024</em>N-ATLAS, Nigeria’s first multilingual LLM</small></li>
+      <li class="pmark" aria-hidden="true"><span class="pmark-id"><img src="assets/partners/3mtt.webp" alt="" loading="eager"><b>3MTT Nigeria</b></span><small><em>2024</em>4,000+ fellows in data gathering and training</small></li>
+      <li class="pmark" aria-hidden="true"><span class="pmark-id"><img src="assets/partners/sail-mark.png" alt="" loading="eager"><b>SAIL Innovation Lab</b></span><small><em>2023</em>Our first AI Research Lab, in Ikorodu</small></li>
+      <li class="pmark" aria-hidden="true"><span class="pmark-id"><img src="assets/partners/unionbank-mark.png" alt="" loading="eager"><b>Union Bank</b></span><small><em>2020</em>Next Robotics Legend, for ages 11–16</small></li>
+      <li class="pmark" aria-hidden="true"><span class="pmark-id"><img src="assets/partners/ovation-mark.svg" alt="" loading="eager"><b>Ovation Rights</b></span><small><em>Client</em>AI &amp; data services: faster training, higher accuracy</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-head">
+    <h2 class="h-xl split">End-to-end data infrastructure for <span class="serif">AI development</span></h2>
+    <div><p class="lead">Powerful AI is built on high-quality, ethically sourced data. We deliver labelling, annotation, model training, RLHF and custom data platforms.</p><br><a href="ai-services.html" class="btn btn-line magnetic"><span>See all services</span><i class="btn-arrow">→</i></a></div>
+  </div>
+  <ul class="svc-list">
+    <li class="svc" data-svc="label" onclick="location.href='ai-services.html#labelling'"><span class="svc-n mono">01</span><span class="svc-name">Data labelling &amp; annotation</span><span class="svc-desc">Image, video, speech, audio, text and sensor data</span><span class="svc-arrow">↗</span></li>
+    <li class="svc" data-svc="train" onclick="location.href='ai-services.html#training'"><span class="svc-n mono">02</span><span class="svc-name">Model training support</span><span class="svc-desc">Expert-driven, at scale</span><span class="svc-arrow">↗</span></li>
+    <li class="svc" data-svc="rlhf" onclick="location.href='ai-services.html#rlhf'"><span class="svc-n mono">03</span><span class="svc-name">RLHF</span><span class="svc-desc">Secure human-in-the-loop feedback</span><span class="svc-arrow">↗</span></li>
+    <li class="svc" data-svc="platform" onclick="location.href='ai-services.html#platforms'"><span class="svc-n mono">04</span><span class="svc-name">Custom data platforms</span><span class="svc-desc">Custom dataset workflows</span><span class="svc-arrow">↗</span></li>
+  </ul>
+  <div class="svc-float" id="svcFloat"></div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="num"><b data-count="4200">0</b><span class="plus">+</span><p>Data operators and engineers trained and hired</p></div>
+  <div class="num"><b data-count="4000">0</b><span class="plus">+</span><p>3MTT fellows engaged through our national partnership</p></div>
+  <div class="num"><b data-count="150">0</b><span class="plus">+</span><p>Young tech talents trained at our Ikorodu AI Research Lab</p></div>
+  <div class="num"><b data-count="4">0</b><p>Nigerian languages and counting: Yoruba, Hausa, Igbo, Pidgin</p></div>
+</section>
+
+<!-- ROBOTICS -->
+<section class="robotics" id="robotics">
+  <div class="robo-layers">
+    <div class="robo-img r1" data-speed="-0.2"><img src="assets/site/lab-women.png" alt="Learners at the Awarri lab"></div>
+    <div class="robo-img r2" data-speed="0.15"><img src="assets/site/lab-mentor.png" alt="A mentor guiding students"></div>
+    <div class="robo-img r3" data-speed="0.35"><img src="assets/site/lab-class.png" alt="Students in an Awarri training session"></div>
+  </div>
+  <div class="robo-copy">
+    <h2 class="h-xl split">For Africa’s next generation of <span class="serif">pioneers</span></h2>
+    <p class="lead">From classrooms to communities, Awarri has a long history of empowering young Africans through robotics and AI education, with tools, mentorship and hands-on learning.</p>
+    <ul class="facts">
+      <li><b>MekaMon</b><span>The world’s first intelligent gaming robot, brought to Nigeria and Africa</span></li>
+      <li><b>Next Robotics Legend</b><span>2020 and 2021 with Union Bank, for students aged 11–16</span></li>
+    </ul>
+    <div class="row-btns">
+      <a href="robotics-education.html" class="btn btn-ink magnetic"><span>Learn more</span><i class="btn-arrow">→</i></a>
+      <a href="contact.html?topic=schools" class="btn btn-line magnetic"><span>Bring robotics to your school</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-media">
+    <img src="assets/site/team.png" alt="The Awarri team in Lagos">
+    <div class="impact-over">
+      <h2 class="h-xl">Driving sustainable <span class="serif">social impact</span></h2>
+    </div>
+  </div>
+  <div class="impact-body">
+    <div class="impact-copy">
+      <h3 class="impact-h">Technology that puts <span class="serif">people first.</span></h3>
+      <p class="lead">We invest in talent pipelines, create pathways for African innovators and make sure our work benefits communities for the long term. We want a future where Africans thrive through their own ingenuity.</p>
+      <a href="about.html#impact" class="btn btn-ink magnetic"><span>Learn more</span><i class="btn-arrow">→</i></a>
+    </div>
+    <div class="values">
+      <svg class="values-trail" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="vt-arc" d="M45.82 2.18 L43.34 2.60 L40.89 3.14 L38.48 3.81 L36.12 4.61 L33.81 5.52 L31.56 6.55 L29.37 7.70 L27.25 8.95 L25.20 10.31 L23.23 11.77 L21.35 13.33 L19.56 14.98 L17.86 16.72 L16.26 18.54 L14.76 20.43 L13.37 22.40 L12.09 24.43 L10.91 26.51 L9.86 28.65 L8.91 30.84 L8.09 33.07 L7.39 35.33 L6.81 37.61 L6.35 39.92 L6.01 42.24 L5.80 44.57 L5.71 46.90 L5.74 49.23 L5.89 51.54 L6.17 53.83 L2.18 54.18 L2.18 54.18 L2.60 56.66 L3.14 59.11 L3.81 61.52 L4.61 63.88 L5.52 66.19 L6.55 68.44 L7.70 70.63 L8.95 72.75 L10.31 74.80 L11.77 76.77 L13.33 78.65 L14.98 80.44 L16.72 82.14 L18.54 83.74 L20.43 85.24 L22.40 86.63 L24.43 87.91 L26.51 89.09 L28.65 90.14 L30.84 91.09 L33.07 91.91 L35.33 92.61 L37.61 93.19 L39.92 93.65 L42.24 93.99 L44.57 94.20 L46.90 94.29 L49.23 94.26 L51.54 94.11 L53.83 93.83 L54.18 97.82 L54.18 97.82 L56.66 97.40 L59.11 96.86 L61.52 96.19 L63.88 95.39 L66.19 94.48 L68.44 93.45 L70.63 92.30 L72.75 91.05 L74.80 89.69 L76.77 88.23 L78.65 86.67 L80.44 85.02 L82.14 83.28 L83.74 81.46 L85.24 79.57 L86.63 77.60 L87.91 75.57 L89.09 73.49 L90.14 71.35 L91.09 69.16 L91.91 66.93 L92.61 64.67 L93.19 62.39 L93.65 60.08 L93.99 57.76 L94.20 55.43 L94.29 53.10 L94.26 50.77 L94.11 48.46 L93.83 46.17 L97.82 45.82 L97.82 45.82 L97.40 43.34 L96.86 40.89 L96.19 38.48 L95.39 36.12 L94.48 33.81 L93.45 31.56 L92.30 29.37 L91.05 27.25 L89.69 25.20 L88.23 23.23 L86.67 21.35 L85.02 19.56 L83.28 17.86 L81.46 16.26 L79.57 14.76 L77.60 13.37 L75.57 12.09 L73.49 10.91 L71.35 9.86 L69.16 8.91 L66.93 8.09 L64.67 7.39 L62.39 6.81 L60.08 6.35 L57.76 6.01 L55.43 5.80 L53.10 5.71 L50.77 5.74 L48.46 5.89 L46.17 6.17 L45.82 2.18 Z" vector-effect="non-scaling-stroke"/><path class="vt-eye" d="M14 54.5 C23 45 34 40.5 45 40.6 C56 40.8 66 43.6 75 45 C68 55 57 60.6 45.5 60.2 C34 59.8 23 57.6 14 54.5 Z" vector-effect="non-scaling-stroke"/></svg>
+      <article class="value" style="--a:var(--red)">
+        <span class="value-n mono">01</span>
+        <svg class="value-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="9"/><circle cx="43" cy="20" r="9"/><path d="M6 56c1-12 8-20 16-20s15 8 16 20M28 56c1-12 8-20 15-20s14 8 15 20"/></svg>
+        <h4>People first</h4><p>Technology must serve people and improve lives.</p>
+      </article>
+      <article class="value" style="--a:var(--fg)">
+        <span class="value-n mono">02</span>
+        <svg class="value-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 56A46 46 0 0 1 56 10"/><path d="M22 56A34 34 0 0 1 56 22"/><path d="M34 56A22 22 0 0 1 56 34"/><circle cx="54" cy="54" r="4" class="fill"/></svg>
+        <h4>Lasting impact</h4><p>We build with the long term in mind: solutions that endure.</p>
+      </article>
+      <article class="value" style="--a:#F6B517">
+        <span class="value-n mono">03</span>
+        <svg class="value-ico value-eye" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32C12 19 21 13 32 13s20 6 28 19c-8 13-17 19-28 19S12 45 4 32z"/><circle cx="32" cy="32" r="8" class="fill pupil"/></svg>
+        <h4>Seek &amp; find</h4><p>Curiosity fuels innovation. We see challenges as opportunities.</p>
+      </article>
+      <article class="value" style="--a:#E8798A">
+        <span class="value-n mono">04</span>
+        <svg class="value-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="40" width="14" height="18" rx="5"/><rect x="25" y="27" width="14" height="31" rx="5"/><rect x="44" y="10" width="14" height="48" rx="5" class="fill"/></svg>
+        <h4>Cultivating tech pioneers</h4><p>We nurture the next generation of African talent to lead in AI and robotics.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers" data-cursor="Join us">
+  <div class="trail"></div>
+  <div class="careers-inner">
+    <h2 class="careers-title">Build <span class="serif">Africa’s</span> future with us</h2>
+    <p class="lead">We’re looking for seekers, builders and pioneers who share our vision of transforming Africa through frontier technology. Engineers, researchers, designers and operators: help us shape history.</p>
+    <a href="about.html#careers" class="btn btn-red magnetic"><span>See open roles</span><i class="btn-arrow">→</i></a>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="insights" id="insights">
+  <div class="insights-head">
+    <div><h2 class="h-xl split">Welcome, <span class="serif">seeker</span>.</h2></div>
+    <a href="blog.html" class="btn btn-line magnetic"><span>All articles</span><i class="btn-arrow">→</i></a>
+  </div>
+  <div class="posts">
+    <a href="blog.html" class="post tilt"><div class="post-art art-1"><span>Whitepaper</span></div><h4>Leveraging “Native Intelligence” to drive the AI revolution in Africa</h4><span class="mono">Download whitepaper →</span></a>
+    <a href="blog.html" class="post tilt"><div class="post-art art-2"><span>Research · GSMA</span></div><h4>AI that works where the internet doesn’t</h4><span class="mono">Read →</span></a>
+    <a href="blog.html" class="post tilt"><div class="post-art art-3"><span>Developers</span></div><h4>How African developers are building the future with Awarri’s AI</h4><span class="mono">Read →</span></a>
+  </div>
+</section>
+
+<!-- JOIN -->
+</main>
+<div id="site-footer"></div>
+
+<script src="layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
