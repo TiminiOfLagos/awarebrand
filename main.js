@@ -103,8 +103,10 @@ $$('img.lazy').forEach(i => lazyIO.observe(i));
   const img = new Image(); img.src = 'assets/site/africa.png';
   function build() {
     ({ ctx, w: W, h: H } = fitCanvas(c));
-    // phones and portrait tablets stack the map above the text; landscape screens put it beside
-    const mobile = W < 900 || innerHeight > W * 1.15;
+    // phones keep the original layout (map up top, text at the foot of the screen);
+    // tablets stack the text right under the map so the two never drift apart
+    const tablet = W >= 600 && (W < 900 || innerHeight > W * 1.15);
+    const mobile = W < 900 || tablet;
     // where the continent actually sits inside the image (it has transparent margins)
     if (!build.bounds) {
       const k = 200, t = document.createElement('canvas'); t.width = t.height = k;
@@ -115,13 +117,13 @@ $$('img.lazy').forEach(i => lazyIO.observe(i));
     }
     const B = build.bounds, bw = B.x1 - B.x0, bh = B.y1 - B.y0, top = mobile ? 80 : 84;
     // desktop: the continent fills the right half, top to bottom, close to the edge
-    const size = mobile ? Math.min(W * .92 / bw, (innerHeight * .44) / bh) : Math.min((H - top - 20) * .96 / bh, W * .58 / bw);
+    const size = tablet ? Math.min(W * .92 / bw, (innerHeight * .44) / bh) : mobile ? Math.min(W * 1.05 / bw, (H * .5) / bh) : Math.min((H - top - 20) * .96 / bh, W * .58 / bw);
     const ox = mobile ? W - B.x1 * size + W * .06 : W - W * .025 - B.x1 * size;
     const oy = mobile ? top - B.y0 * size : top + ((H - top) - bh * size) / 2 - B.y0 * size;
     box = { ox, oy, size, cx: ox + size / 2, cy: oy + size / 2 };
     // stacked: the text starts right under the map, whatever the screen height
-    hero.classList.toggle('hero-stack', mobile);
-    if (mobile) hero.style.setProperty('--map-b', Math.round(top + bh * size) + 'px');
+    hero.classList.toggle('hero-stack', tablet);
+    if (tablet) hero.style.setProperty('--map-b', Math.round(top + bh * size) + 'px');
     requestAnimationFrame(() => { if (Math.abs(c.clientHeight - H) > 2) build(); });
     const gap = mobile ? 7 : 9, n = Math.floor(size / gap);
     const off = document.createElement('canvas'); off.width = off.height = n;
