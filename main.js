@@ -56,17 +56,16 @@ function intro() {
     .from('#nav', { y: -30, opacity: 0, duration: .9, ease: 'expo.out', clearProps: 'all' }, '<');
 }
 (function loader() {
-  const el = $('#loader'), count = $('#count');
+  const el = $('#loader');
   if (!el) return intro();
   if (!hasGSAP || reduce || sessionStorage.getItem('awarri-loaded')) { el.remove(); return intro(); }
   sessionStorage.setItem('awarri-loaded', 1);
   lenis && lenis.stop();
-  const o = { v: 0 };
-  gsap.timeline()
-    .to(o, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => count.textContent = Math.round(o.v) })
-    .to('.loader-curtain', { y: '0%', duration: .7, ease: 'expo.inOut' })
-    .set(['.loader-mark', '.loader-word', '.loader-count'], { opacity: 0 })
-    .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'expo.inOut', onStart: intro })
+  /* hold on the spinning mark and "Find your genius", then close like the menu: a circle shrinking into the menu corner */
+  const ox = innerWidth - 60, oy = 38, r = Math.hypot(innerWidth, innerHeight) + 40;
+  gsap.timeline({ delay: 1.6 })
+    .to(['.loader-mark', '.loader-word'], { opacity: 0, y: -12, duration: .4, ease: 'power2.in', stagger: .05 })
+    .fromTo(el, { clipPath: `circle(${r}px at ${ox}px ${oy}px)` }, { clipPath: `circle(0px at ${ox}px ${oy}px)`, duration: .9, ease: 'expo.inOut', onStart: intro }, '-=.1')
     .add(() => { el.remove(); lenis && lenis.start(); });
 })();
 
@@ -104,7 +103,8 @@ $$('img.lazy').forEach(i => lazyIO.observe(i));
   const img = new Image(); img.src = 'assets/site/africa.png';
   function build() {
     ({ ctx, w: W, h: H } = fitCanvas(c));
-    const mobile = W < 900;
+    // phones and portrait tablets stack the map above the text; landscape screens put it beside
+    const mobile = W < 900 || innerHeight > W * 1.15;
     // where the continent actually sits inside the image (it has transparent margins)
     if (!build.bounds) {
       const k = 200, t = document.createElement('canvas'); t.width = t.height = k;
@@ -115,10 +115,14 @@ $$('img.lazy').forEach(i => lazyIO.observe(i));
     }
     const B = build.bounds, bw = B.x1 - B.x0, bh = B.y1 - B.y0, top = mobile ? 80 : 84;
     // desktop: the continent fills the right half, top to bottom, close to the edge
-    const size = mobile ? Math.min(W * 1.05 / bw, (H * .5) / bh) : Math.min((H - top - 20) * .96 / bh, W * .58 / bw);
+    const size = mobile ? Math.min(W * .92 / bw, (innerHeight * .44) / bh) : Math.min((H - top - 20) * .96 / bh, W * .58 / bw);
     const ox = mobile ? W - B.x1 * size + W * .06 : W - W * .025 - B.x1 * size;
     const oy = mobile ? top - B.y0 * size : top + ((H - top) - bh * size) / 2 - B.y0 * size;
     box = { ox, oy, size, cx: ox + size / 2, cy: oy + size / 2 };
+    // stacked: the text starts right under the map, whatever the screen height
+    hero.classList.toggle('hero-stack', mobile);
+    if (mobile) hero.style.setProperty('--map-b', Math.round(top + bh * size) + 'px');
+    requestAnimationFrame(() => { if (Math.abs(c.clientHeight - H) > 2) build(); });
     const gap = mobile ? 7 : 9, n = Math.floor(size / gap);
     const off = document.createElement('canvas'); off.width = off.height = n;
     const o = off.getContext('2d', { willReadFrequently: true }); o.drawImage(img, 0, 0, n, n);

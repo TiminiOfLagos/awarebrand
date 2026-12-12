@@ -52,3 +52,11 @@ Ways the line is used:
 - "How we work" (AI Services) and the tape copy are concept copy: confirm the steps and wording with the team
 - The "Join the beta", whitepaper, Langeasy and blog-post links are placeholders (`#`)
 - Forms are demo-only: they show a success state and send nothing
+
+## Loader, page reveal and spacing (Dec 2026)
+- **Loader:** the 0–100% count is gone. The mark and "Awari · to seek and find / Find your genius" sit on the dawn gradient, then the loader closes as a circle into the top-right corner (where the Menu button lives) — the same gesture as the mobile menu.
+- **Page reveal:** every page opens and closes with the menu's circle wipe. Clicking an internal link grows a dawn-coloured circle from the click point; the next page opens with it shrinking back to the top-right. Skipped for reduced motion, in-page anchors, new-tab links and the first home visit (the loader does that job). Token: `--dawn`.
+- **Spacing:** one vertical rhythm for every section, `--sec: clamp(64px, 11vw, 150px)` top and bottom (≈64px phones, ≈84px tablets, 150px desktop). The join band uses 0.8×, and the first section after a page hero 0.75×. No more per-section inline padding.
+- **Page heroes on phones/tablets (≤1080px):** sized to their content, not 88% of the screen.
+- **Home hero on phones and portrait tablets:** the map sits on top and the text starts right under it (`.hero-stack`, `--map-b` set by the map script), so the gap is the same on every screen height.
+- **Tablet layouts:** founders side by side from 601px; impact stats in one row of four; the manifesto eye has its own column and never covers the words.

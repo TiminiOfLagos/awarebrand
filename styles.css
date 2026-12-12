@@ -1631,3 +1631,47 @@ html,body{overflow-x:clip}
 .nl.is-active,.nl.hot{color:var(--red)}
 .nav-links:hover .nl.is-active:not(.hot){color:var(--fg-2)}
 @media (prefers-reduced-motion:reduce){.nav-ind.go,.ml-ind.go{animation:none}}
+
+/* ---------- dawn: shared by the menu, the loader and the page veil ---------- */
+:root{--dawn:radial-gradient(110% 60% at 100% 0%,#FFD6CF 0%,rgba(255,214,207,0) 62%),radial-gradient(90% 55% at 0% 100%,#FFE7C4 0%,rgba(255,231,196,0) 65%),#FFF5EE}
+[data-theme="dark"]{--dawn:radial-gradient(110% 60% at 100% 0%,rgba(236,35,63,.2) 0%,rgba(236,35,63,0) 62%),radial-gradient(90% 55% at 0% 100%,rgba(246,181,23,.09) 0%,rgba(246,181,23,0) 65%),#130E0D}
+.loader{background:var(--dawn);clip-path:circle(150% at calc(100% - 60px) 38px)}
+.loader-count,.loader-curtain{display:none}
+/* page veil */
+html.js::after{content:"";position:fixed;inset:0;z-index:990;pointer-events:none;background:var(--dawn);clip-path:circle(150% at calc(100% - 60px) 38px)}
+html.js.veil-in::after{clip-path:circle(0% at calc(100% - 60px) 38px);transition:clip-path .85s var(--ease)}
+html.js.veil-off::after{clip-path:circle(0% at calc(100% - 60px) 38px);transition:none}
+html.js.veil-out::after{clip-path:circle(0% at var(--vx,calc(100% - 60px)) var(--vy,38px));animation:veilOut .65s var(--ease) forwards}
+@keyframes veilOut{to{clip-path:circle(150% at var(--vx,calc(100% - 60px)) var(--vy,38px))}}
+@media (prefers-reduced-motion:reduce){html.js::after{display:none}}
+.hero.hero-stack{min-height:0;justify-content:flex-start;padding-top:calc(var(--map-b,48svh) + clamp(8px,2vw,20px));padding-bottom:clamp(48px,8vw,72px)}
+/* ---------- one vertical rhythm for every section (64px phones → ~84px tablets → 150px desktop) ---------- */
+:root{--sec:clamp(64px,11vw,150px)}
+section.block,section.manifesto,section.services,section.robotics,section.insights,section.careers,section.timeline,
+section.studio,section.assist,section.fdn,section.cta-band,section.allies{padding-top:var(--sec);padding-bottom:var(--sec)}
+section.impact{padding-bottom:var(--sec)}
+section.eoi{padding-bottom:var(--sec)}
+section.join{padding-top:calc(var(--sec) * .8);padding-bottom:calc(var(--sec) * .8)}
+/* the first section after a page hero sits a little closer to it */
+.page-hero + section:not(.manifesto):not(.eoi){padding-top:calc(var(--sec) * .75)}
+/* page heroes on phones and tablets: sized to their content, not 88% of the screen */
+@media (max-width:1080px){
+  .page-hero,.page-hero[style]{min-height:0 !important;justify-content:flex-start;padding-top:clamp(118px,17vw,150px);padding-bottom:calc(var(--sec) * .6)}
+}
+/* manifesto: the eye gets its own column, so it never sits on the words */
+.manifesto:has(.manifesto-eye){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,4vw,64px);align-items:start}
+.manifesto:has(.manifesto-eye) .manifesto-text{grid-column:1;grid-row:1}
+.manifesto:has(.manifesto-eye) .genius-row{grid-column:1/-1}
+.manifesto .manifesto-eye{position:relative;top:auto;right:auto;grid-column:2;grid-row:1;width:clamp(56px,10vw,150px)}
+/* founders: side by side on tablets, stacked only on phones */
+@media (min-width:601px) and (max-width:900px){
+  .fdr-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .fdr-photo{aspect-ratio:1/1.1;border-radius:24px}
+  .fdr-card{margin:-60px 10px 0;padding:16px 18px 18px}
+  .fdr-card h3{font-size:28px}
+  .fdr-bio{padding:18px 6px 0}.fdr-bio p{font-size:14.5px}
+}
+@media (max-width:600px){.fdr-grid{grid-template-columns:1fr}}
+/* section intros: the gap under a heading shrinks with the screen */
+.sec-head{margin-bottom:clamp(30px,5vw,60px)}
+@media (min-width:601px) and (max-width:900px){.proof-banner>img{aspect-ratio:16/9}.proof-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.proof-stats>div{padding:18px 10px 8px 0}.proof-stats b{font-size:36px}.proof-stats p{font-size:13px}}

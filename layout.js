@@ -180,6 +180,30 @@ mega.addEventListener('mouseenter', () => clearTimeout(closeT));
 addEventListener('load', () => moveInd(active())); addEventListener('resize', () => moveInd(active()));
 setTimeout(() => moveInd(active()), 300);
 
+/* ---------- page veil: pages open the way the menu closes (a dawn circle shrinking into the menu corner)
+   and leave the way it opens (the circle growing out from where you clicked) ---------- */
+(() => {
+  const html = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { html.classList.add('veil-off'); return; }
+  const firstLoad = document.getElementById('loader') && !sessionStorage.getItem('awarri-loaded');
+  if (firstLoad) html.classList.add('veil-off');            // the home loader does this job on a first visit
+  else requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('veil-in')));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.hash) return;  // in-page jumps stay smooth scrolls
+    e.preventDefault();
+    html.style.setProperty('--vx', e.clientX ? e.clientX + 'px' : 'calc(100% - 60px)');
+    html.style.setProperty('--vy', e.clientY ? e.clientY + 'px' : '38px');
+    html.classList.remove('veil-off', 'veil-in'); html.classList.add('veil-out');
+    setTimeout(() => { location.href = a.href; }, 650);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) { html.classList.remove('veil-out'); html.classList.add('veil-in'); } });
+})();
+
 /* ---------- mobile / full menu ---------- */
 const menu = document.getElementById('menu'), btn = document.getElementById('menuBtn');
 btn.addEventListener('click', () => {
@@ -209,7 +233,7 @@ mList.querySelectorAll('.ml').forEach(a => {
     e.preventDefault();
     if (a.classList.contains('is-active')) { closeMenu(); return; }
     placeWave(a); a.classList.add('picked'); mList.classList.add('leaving');
-    setTimeout(() => { location.href = a.href; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520);
+    setTimeout(() => { if (document.documentElement.classList.contains('veil-off') && !document.getElementById('loader')) document.documentElement.classList.remove('veil-off'); document.documentElement.style.setProperty('--vx', a.getBoundingClientRect().left + 20 + 'px'); document.documentElement.style.setProperty('--vy', a.getBoundingClientRect().top + 16 + 'px'); document.documentElement.classList.remove('veil-in'); document.documentElement.classList.add('veil-out'); setTimeout(() => { location.href = a.href; }, 600); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
   });
 });
 mList.addEventListener('pointerleave', () => { if (!mList.classList.contains('leaving')) placeWave(mCurrent()); });
