@@ -1675,9 +1675,6 @@ section.join{padding-top:calc(var(--sec) * .8);padding-bottom:calc(var(--sec) * 
 /* section intros: the gap under a heading shrinks with the screen */
 .sec-head{margin-bottom:clamp(30px,5vw,60px)}
 @media (min-width:601px) and (max-width:900px){.proof-banner>img{aspect-ratio:16/9}.proof-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.proof-stats>div{padding:18px 10px 8px 0}.proof-stats b{font-size:36px}.proof-stats p{font-size:13px}}
-/* AI Products assistant: the same phone, orb and panel as the home page card */
-.assist-stage.pcard-visual{height:auto;min-height:clamp(560px,48vw,700px);border-radius:clamp(24px,3vw,36px);background:linear-gradient(160deg,#fff,#FEF2F1);border:1px solid var(--line);padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
-@media (max-width:900px){.assist-stage.pcard-visual{min-height:0;order:-1}}
 /* values: the moving Awarri outline sits dead centre behind the four cards */
 @media (max-width:900px){
   .values .values-trail{inset:auto;left:50%;top:50%;width:min(112%,560px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
@@ -1685,3 +1682,12 @@ section.join{padding-top:calc(var(--sec) * .8);padding-bottom:calc(var(--sec) * 
 @media (max-width:560px){
   .values .values-trail{left:50%;top:50%;width:104%;height:auto;transform:translate(-50%,-50%)}
 }
+/* home products reel: the assistant card uses the AI Products visual (phone + languages talking around it) */
+.pcard-assistant .pcard-visual{padding:0}
+.pcard-assistant .assist-stage{position:absolute;inset:0;height:auto;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.pcard-assistant .assist-stage .demo-phone{width:auto;height:min(82%,560px);aspect-ratio:800/1730}
+.pcard-assistant:hover .assist-stage .demo-phone{transform:rotate(0)}
+.pcard-assistant .say{background:#fff;color:#0B0B0B;border-color:rgba(11,11,11,.12)}
+.pcard-assistant .say.s4{background:var(--red);color:#fff;border-color:var(--red)}
+.pcard-assistant .say.s1{left:6%}.pcard-assistant .say.s3{left:4%}
+@media (max-width:900px){.pcard-assistant .pcard-visual{min-height:clamp(440px,112vw,560px)}.pcard-assistant .assist-stage .demo-phone{height:80%}}
