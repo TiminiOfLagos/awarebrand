@@ -1675,3 +1675,13 @@ section.join{padding-top:calc(var(--sec) * .8);padding-bottom:calc(var(--sec) * 
 /* section intros: the gap under a heading shrinks with the screen */
 .sec-head{margin-bottom:clamp(30px,5vw,60px)}
 @media (min-width:601px) and (max-width:900px){.proof-banner>img{aspect-ratio:16/9}.proof-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.proof-stats>div{padding:18px 10px 8px 0}.proof-stats b{font-size:36px}.proof-stats p{font-size:13px}}
+/* AI Products assistant: the same phone, orb and panel as the home page card */
+.assist-stage.pcard-visual{height:auto;min-height:clamp(560px,48vw,700px);border-radius:clamp(24px,3vw,36px);background:linear-gradient(160deg,#fff,#FEF2F1);border:1px solid var(--line);padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
+@media (max-width:900px){.assist-stage.pcard-visual{min-height:0;order:-1}}
+/* values: the moving Awarri outline sits dead centre behind the four cards */
+@media (max-width:900px){
+  .values .values-trail{inset:auto;left:50%;top:50%;width:min(112%,560px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+}
+@media (max-width:560px){
+  .values .values-trail{left:50%;top:50%;width:104%;height:auto;transform:translate(-50%,-50%)}
+}

@@ -583,7 +583,7 @@ if (hasGSAP) {
     gsap.to(m, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: m, start: 'top 90%', end: 'top 10%', scrub: true } });
     gsap.to($('img', m), { scale: 1, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  const up = (sel, trig, extra = {}) => $$(trig).forEach(t => gsap.from($$(sel, t), { y: 60, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 85%' }, ...extra }));
+  const up = (sel, trig, extra = {}) => $$(trig).forEach(t => gsap.from($$(sel, t), { y: 60, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: t, start: 'top 85%', once: true }, ...extra }));
   up('.value', '.values'); up('.jy', '.journey'); up('.post:not(.hidden)', '.posts'); up('.gcard', '.grid-cards'); up('.fmt', '.formats'); up('.person', '.people'); up('.founder', '.founder-grid'); up('.fdr', '.fdr-grid');
   $$('.case, .feature-media, .featured, .contact-card, .form').forEach(el => gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   $$('.join-title, .cta-band h2').forEach(t => gsap.from($$('.word', t).length ? $$('.word', t) : t, { yPercent: 110, opacity: 0, rotate: 4, stagger: .07, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 85%' } }));

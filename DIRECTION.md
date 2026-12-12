@@ -60,3 +60,5 @@ Ways the line is used:
 - **Page heroes on phones/tablets (≤1080px):** sized to their content, not 88% of the screen.
 - **Home hero:** phones keep the original layout (full-screen, map up top behind and beside the text). Only tablets (600px+ wide, and portrait tablets up to iPad Pro) stack the text right under the map (`.hero-stack`, `--map-b` set by the map script), so the gap stays the same on every screen height. Desktop unchanged.
 - **Tablet layouts:** founders side by side from 601px; impact stats in one row of four; the manifesto eye has its own column and never covers the words.
+- **AI Products assistant:** uses the same visual as the home page card: the live phone chat (Pidgin, Yorùbá, Hausa, Igbo) over the soft colour orb, on the same white-to-blush panel. The old video phone and floating speech bubbles are retired.
+- **Values ("Technology that puts people first"):** on phones and tablets the moving Awarri outline is pinned to the exact centre of the four cards. Card entrance animations clear their transforms when they finish, so a resize mid-load can't leave cards stuck lower than the outline.
